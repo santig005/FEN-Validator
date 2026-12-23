@@ -73,3 +73,47 @@ def test_errores_en_los_detalles(detalles, error):
 ])
 def test_detalles_validos(detalles):
     assert con_detalles(detalles).valido
+
+
+# Errores corregidos: cada una de estas pruebas fallaba antes del arreglo.
+
+@pytest.mark.parametrize("medias_jugadas", ["51", "99", "100", "150"])
+def test_el_contador_de_medias_jugadas_puede_pasar_de_50(medias_jugadas):
+    assert con_detalles("w KQkq - " + medias_jugadas + " 120").valido
+
+
+@pytest.mark.parametrize("detalles, error", [
+    ("| KQkq - 0 1", "Piezas a mover - erroneo\n"),
+    ("w KQkq e| 0 1", "Captura al paso - erroneo\n"),
+])
+def test_la_barra_vertical_no_es_un_valor_valido(detalles, error):
+    assert con_detalles(detalles).error == error
+
+
+def test_numeros_seguidos_en_una_fila():
+    # FEN escribe ocho casillas vacias como "8", nunca como "44".
+    resultado = validar("44/8/8/8/8/8/8/8 w - - 0 1")
+    assert resultado.error == "En fila 1 hay numeros seguidos, se deben sumar\n"
+
+
+def test_posicion_completa_sin_detalles():
+    assert validar(INICIAL).error == "Falta(n) 5 detalle(s) de la partida"
+
+
+@pytest.mark.parametrize("fen, fila", [
+    ("8^/8/8/8/8/8/8/8 w - - 0 1", 1),
+    ("8/8/8/8/8/8/8/8^ w - - 0 1", 8),
+])
+def test_el_acento_circunflejo_se_reporta_como_intruso(fen, fila):
+    assert validar(fen).error == (
+        "En fila " + str(fila) + " se encontro cosa(s) que no va(n) ahí\n[==> '^' <==]\n")
+
+
+@pytest.mark.parametrize("fen", [
+    "8/8/8/8/8/8/8/8 w - - 0 1",                  # sin reyes
+    "KK6/8/8/8/8/8/8/PPPPPPPP w KQkq - 0 1",      # dos reyes, peones en la fila 1
+    INICIAL + " w KQkq e3 0 1",                   # captura al paso imposible
+])
+def test_no_revisa_si_la_posicion_es_legal(fen):
+    """Limite conocido: solo se valida la notacion."""
+    assert validar(fen).valido
