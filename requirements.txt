@@ -1,0 +1,2 @@
+# 5.15.12 often crashed at startup on Windows 11 with Python 3.10; 5.15.11 did not.
+PyQt5==5.15.11
