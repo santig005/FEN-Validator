@@ -17,7 +17,7 @@ La validación se basa en expresiones regulares.
 
 ## Cómo ejecutarla
 
-Requiere Python 3.8 o posterior. La aplicación se probó en Windows 11 con Python 3.10.
+Requiere Python 3.10 o posterior. La aplicación se probó en Windows 11 con Python 3.10.
 
 ```bash
 git clone --depth 1 https://github.com/santig005/FEN-Validator.git

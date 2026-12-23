@@ -17,7 +17,7 @@ The checks are built on regular expressions. The interface is in Spanish.
 
 ## Run it
 
-Requires Python 3.8 or later. The app itself was run on Windows 11 with Python 3.10.
+Requires Python 3.10 or later. The app itself was run on Windows 11 with Python 3.10.
 
 ```bash
 git clone --depth 1 https://github.com/santig005/FEN-Validator.git
